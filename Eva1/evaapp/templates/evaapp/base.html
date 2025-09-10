@@ -1,0 +1,25 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/styles.css' %}">
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>{% block title %}Eva1{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+  <nav>
+    <a href="{% url 'evaapp:prescripcion_list' %}">Prescripciones</a> |
+    <a href="{% url 'evaapp:paciente_list' %}">Pacientes</a> |
+    <a href="{% url 'evaapp:medicamento_list' %}">Medicamentos</a> |
+    {% if user.is_authenticated %}
+      bienvenido {{ user.username }} |
+      <a href="{% url 'logout' %}">cerrar sesión</a>
+    {% else %}
+      <a href="{% url 'login' %}">login</a>
+    {% endif %}
+  </nav>
+  <hr>
+  {% block content %}{% endblock %}
+</body>
+</html>

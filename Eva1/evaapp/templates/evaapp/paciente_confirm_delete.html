@@ -1,0 +1,9 @@
+{% extends 'evaapp/base.html' %}
+{% block content %}
+<h2>¿eliminar paciente?</h2>
+<p>seguro que deseas eliminar: {{ object }}</p>
+<form method="post">
+  {% csrf_token %}
+  <button type="submit">eliminar</button>
+</form>
+{% endblock %}

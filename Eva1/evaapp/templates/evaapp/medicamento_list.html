@@ -1,0 +1,21 @@
+{% extends 'evaapp/base.html' %}
+{% block content %}
+<h2>Medicamentos</h2>
+<a href="{% url 'evaapp:medicamento_create' %}">Nuevo medicamento</a>
+<table>
+<tr><th>Nombre</th><th>Concentracion</th><th>Laboratorio</th><th>Acciones</th></tr>
+{% for m in medicamentos %}
+<tr>
+  <td>{{ m.nombre }}</td>
+  <td>{{ m.concentracion }}</td>
+  <td>{{ m.laboratorio }}</td>
+  <td>
+    <a href="{% url 'evaapp:medicamento_update' m.id %}">editar</a> |
+    <a href="{% url 'evaapp:medicamento_delete' m.id %}">eliminar</a>
+  </td>
+</tr>
+{% empty %}
+<tr><td colspan="4">no hay medicamentos</td></tr>
+{% endfor %}
+</table>
+{% endblock %}

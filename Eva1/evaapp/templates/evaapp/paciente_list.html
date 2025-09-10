@@ -1,0 +1,20 @@
+{% extends 'evaapp/base.html' %}
+{% block content %}
+<h2>Pacientes</h2>
+<a href="{% url 'evaapp:paciente_create' %}">nuevo paciente</a>
+<table>
+<tr><th>Nombre</th><th>RUT</th><th>Acciones</th></tr>
+{% for p in pacientes %}
+<tr>
+  <td>{{ p.nombre }}</td>
+  <td>{{ p.rut }}</td>
+  <td>
+    <a href="{% url 'evaapp:paciente_update' p.id %}">editar</a> |
+    <a href="{% url 'evaapp:paciente_delete' p.id %}">eliminar</a>
+  </td>
+</tr>
+{% empty %}
+<tr><td colspan="3">no hay pacientes</td></tr>
+{% endfor %}
+</table>
+{% endblock %}

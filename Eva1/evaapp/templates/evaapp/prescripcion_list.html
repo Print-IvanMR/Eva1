@@ -1,0 +1,22 @@
+{% extends 'evaapp/base.html' %}
+{% block content %}
+<h2>Prescripciones</h2>
+<a href="{% url 'evaapp:prescripcion_create' %}">Nueva prescripción</a>
+<table>
+<tr><th>Paciente</th><th>Medicamento</th><th>Dosis</th><th>Duracion (dias)</th><th>Acciones</th></tr>
+{% for p in prescripciones %}
+<tr>
+  <td>{{ p.paciente.nombre }}</td>
+  <td>{{ p.medicamento.nombre }}</td>
+  <td>{{ p.dosis }}</td>
+  <td>{{ p.duracion_dias }}</td>
+  <td>
+    <a href="{% url 'evaapp:prescripcion_update' p.id %}">editar</a> |
+    <a href="{% url 'evaapp:prescripcion_delete' p.id %}">eliminar</a>
+  </td>
+</tr>
+{% empty %}
+<tr><td colspan="5">no hay prescripciones</td></tr>
+{% endfor %}
+</table>
+{% endblock %}
